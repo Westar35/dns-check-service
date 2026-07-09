@@ -5,10 +5,10 @@ import (
 	"time"
 
 	command "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/command"
-	domain_aggregate_domain_command "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/command"
 	verifieduser "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/model/verifieduser"
 	accountID "github.com/Westar35/dns-check-service/internal/domain/model/accountid"
 	dnsrecord "github.com/Westar35/dns-check-service/internal/domain/model/dnsrecord"
+	domainstatus "github.com/Westar35/dns-check-service/internal/domain/model/domainstatus"
 	domain "github.com/Westar35/dns-check-service/internal/domain/model/normalizeddomainname"
 	hash "github.com/Westar35/dns-check-service/internal/domain/model/verificationhash"
 )
@@ -20,7 +20,7 @@ type Domain struct {
 	updatedAt     time.Time
 }
 
-func Create(cmd domain_aggregate_domain_command.CreateDomain) (Domain, error) {
+func Create(cmd command.CreateDomain) (Domain, error) {
 	domainName, err := domain.NewNormalizedDomainName(cmd.Domain)
 	if err != nil {
 		return Domain{}, err
@@ -29,7 +29,7 @@ func Create(cmd domain_aggregate_domain_command.CreateDomain) (Domain, error) {
 	if err != nil {
 		return Domain{}, err
 	}
-	now := time.Now()
+	now := time.Now().UTC()
 	user, err := buildVerifiedUser(accountID, domainName, cmd.VerifiedAt, now, now)
 	if err != nil {
 		return Domain{}, err
@@ -69,7 +69,7 @@ func (d Domain) AddOrUpdateVerifiedUser(cmd command.AddOrUpdateVerifiedUser) (Do
 		return d, err
 	}
 
-	now := time.Now()
+	now := time.Now().UTC()
 	createdAt := now
 	idx := -1
 	for i, u := range d.verifiedUsers {
@@ -85,7 +85,7 @@ func (d Domain) AddOrUpdateVerifiedUser(cmd command.AddOrUpdateVerifiedUser) (Do
 		return d, err
 	}
 
-	users := append([]verifieduser.VerifiedUser{user}, d.verifiedUsers...)
+	users := append([]verifieduser.VerifiedUser{}, d.verifiedUsers...)
 	if idx >= 0 {
 		users[idx] = user
 	} else {
@@ -111,17 +111,24 @@ func (d Domain) RemoveVerifiedUser(cmd command.RemoveVerifiedUser) (Domain, erro
 	}
 
 	d.verifiedUsers = users
-	d.updatedAt = time.Now()
+	d.updatedAt = time.Now().UTC()
 	return d, nil
 }
 
 func (d Domain) VerifiedUserFor(accountID accountID.AccountID) (verifieduser.VerifiedUser, bool) {
 	for _, u := range d.verifiedUsers {
-		if u.AccountID().String() == accountID.String() {
+		if u.AccountID() == accountID {
 			return u, true
 		}
 	}
 	return verifieduser.VerifiedUser{}, false
+}
+
+func (d Domain) StatusFor(accountID accountID.AccountID) domainstatus.DomainStatus {
+	if _, ok := d.VerifiedUserFor(accountID); ok {
+		return domainstatus.StatusVerified
+	}
+	return domainstatus.StatusNotVerified
 }
 
 func (d Domain) validate() error {
