@@ -4,11 +4,11 @@ import (
 	"time"
 
 	domainaggregate "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain"
-	normalizeddomainname "github.com/Westar35/dns-check-service/internal/domain/model/normalizeddomainname"
-	accountID "github.com/Westar35/dns-check-service/internal/domain/model/accountid"
-	hash "github.com/Westar35/dns-check-service/internal/domain/model/verificationhash"
-	dnsrecord "github.com/Westar35/dns-check-service/internal/domain/model/dnsrecord"
 	verifieduser "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/model/verifieduser"
+	accountID "github.com/Westar35/dns-check-service/internal/domain/model/accountid"
+	dnsrecord "github.com/Westar35/dns-check-service/internal/domain/model/dnsrecord"
+	normalizeddomainname "github.com/Westar35/dns-check-service/internal/domain/model/normalizeddomainname"
+	hash "github.com/Westar35/dns-check-service/internal/domain/model/verificationhash"
 )
 
 type verifiedUserDTO struct {
@@ -40,7 +40,7 @@ func fromDTO(dto domainDTO) (domainaggregate.Domain, error) {
 		if err != nil {
 			return domainaggregate.Domain{}, err
 		}
-		hash, err := hash.NewVerificationHash(u.VerificationHash)
+		hash, err := hash.GenerateVerificationHash(accountID, domainName)
 		if err != nil {
 			return domainaggregate.Domain{}, err
 		}
@@ -54,7 +54,7 @@ func fromDTO(dto domainDTO) (domainaggregate.Domain, error) {
 		}
 		users = append(users, verifiedUser)
 	}
-	return domainaggregate.Domain{}, nil
+	return domainaggregate.Restore(domainName, users, dto.CreatedAt, dto.UpdatedAt)
 }
 
 func toDTO(domain domainaggregate.Domain) domainDTO {
