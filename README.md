@@ -50,13 +50,13 @@ make run        # go run ./cmd  (читает .env)
 
 ## Проверка через curl
 
-# health-check (без заголовка)
+# health-check
 curl.exe http://localhost:8080/healthz
 
-# 1. получить TXT-запись (нормализация сложного ввода)
+# 1. получить TXT-запись
 curl.exe -X POST http://localhost:8080/site_verification.v1.SiteVerificationService/GetDomainVerificationRecord -H "Content-Type: application/json" -H "Account-Id: acc-1" -d '{"domain":"HTTPS://Example.COM:8080/path?x=1"}'
 
-# 2. проверка домена (TXT нет -> NOT_VERIFIED, без ошибки)
+# 2. проверка домена
 curl.exe -X POST http://localhost:8080/site_verification.v1.SiteVerificationService/VerifyDomain -H "Content-Type: application/json" -H "Account-Id: acc-1" -d '{"domain":"example.com"}'
 
 # 3. статус
@@ -65,7 +65,7 @@ curl.exe -X POST http://localhost:8080/site_verification.v1.SiteVerificationServ
 # 4. список подтверждённых
 curl.exe -X POST http://localhost:8080/site_verification.v1.SiteVerificationService/ListVerifiedDomains -H "Content-Type: application/json" -H "Account-Id: acc-1" -d '{}'
 
-# 5. удаление (идемпотентно)
+# 5. удаление
 curl.exe -X POST http://localhost:8080/site_verification.v1.SiteVerificationService/DeleteDomainVerification -H "Content-Type: application/json" -H "Account-Id: acc-1" -d '{"domain":"example.com"}'
 
 # 6. без заголовка Account-Id -> unauthenticated
