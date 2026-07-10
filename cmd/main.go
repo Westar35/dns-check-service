@@ -10,10 +10,6 @@ import (
 )
 
 func main() {
-	// Подхватываем .env для локального запуска (go run). Ошибку игнорируем намеренно:
-	// в проде/докере файла .env нет, переменные приходят из окружения оркестратора.
-	// godotenv не перезаписывает уже выставленные переменные — значения из
-	// docker-compose (environment) имеют приоритет над .env.
 	_ = godotenv.Load()
 
 	if err := siteverification.Execute(context.Background()); err != nil {
