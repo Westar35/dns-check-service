@@ -2,7 +2,7 @@ package command
 
 type Command struct {
 	AccountID string
-	Domain string
+	Domain    string
 }
 
 type Result struct {

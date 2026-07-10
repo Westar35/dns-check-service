@@ -1,9 +1,14 @@
 package main
 
 import (
-	"github.com/Westar35/dns-check-service/cmd/site-verification"
+	"context"
+	"log"
+
+	siteverification "github.com/Westar35/dns-check-service/cmd/site_verification"
 )
 
 func main() {
-	siteverification.Run()
+	if err := siteverification.Execute(context.Background()); err != nil {
+		log.Fatal(err)
+	}
 }

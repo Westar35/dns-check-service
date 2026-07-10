@@ -6,9 +6,9 @@ type Query struct {
 }
 
 type Result struct {
-	Domain string
-	RecordType string
-	RecordName string
-	RecordValue string
+	Domain           string
+	RecordType       string
+	RecordName       string
+	RecordValue      string
 	VerificationHash string
 }

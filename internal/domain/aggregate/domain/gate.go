@@ -3,8 +3,8 @@ package domain_aggregate_domain
 import (
 	"time"
 
-	verifieduser "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/model/verifieduser"
-	domain "github.com/Westar35/dns-check-service/internal/domain/model/normalizeddomainname"
+	verifieduser "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/model/verified_user"
+	domain "github.com/Westar35/dns-check-service/internal/domain/model/normalized_domain_name"
 )
 
 func Restore(

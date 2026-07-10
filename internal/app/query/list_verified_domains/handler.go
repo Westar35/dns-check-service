@@ -4,7 +4,7 @@ import (
 	"context"
 
 	domainaggregate "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain"
-	accountID "github.com/Westar35/dns-check-service/internal/domain/model/accountid"
+	accountID "github.com/Westar35/dns-check-service/internal/domain/model/account_id"
 )
 
 type Handler struct {

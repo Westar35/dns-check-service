@@ -5,6 +5,6 @@ import (
 )
 
 type AddOrUpdateVerifiedUser struct {
-	AccountID string
+	AccountID  string
 	VerifiedAt time.Time
 }

@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	accountID "github.com/Westar35/dns-check-service/internal/domain/model/accountid"
-	normalizeddomainname "github.com/Westar35/dns-check-service/internal/domain/model/normalizeddomainname"
+	accountID "github.com/Westar35/dns-check-service/internal/domain/model/account_id"
+	normalizeddomainname "github.com/Westar35/dns-check-service/internal/domain/model/normalized_domain_name"
 )
 
 var ErrNotFound = errors.New("domain: not found")

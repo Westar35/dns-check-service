@@ -5,10 +5,10 @@ import (
 	"errors"
 
 	domainaggregate "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain"
-	accountID "github.com/Westar35/dns-check-service/internal/domain/model/accountid"
-	domainname "github.com/Westar35/dns-check-service/internal/domain/model/domainname"
-	domainstatus "github.com/Westar35/dns-check-service/internal/domain/model/domainstatus"
-	normalizeddomain "github.com/Westar35/dns-check-service/internal/domain/model/normalizeddomainname"
+	accountID "github.com/Westar35/dns-check-service/internal/domain/model/account_id"
+	domainname "github.com/Westar35/dns-check-service/internal/domain/model/domain_name"
+	domainstatus "github.com/Westar35/dns-check-service/internal/domain/model/domain_status"
+	normalizeddomain "github.com/Westar35/dns-check-service/internal/domain/model/normalized_domain_name"
 )
 
 type Handler struct {

@@ -5,8 +5,7 @@ import (
 )
 
 type CreateDomain struct {
-	Domain string
-	AccountID string
+	Domain     string
+	AccountID  string
 	VerifiedAt time.Time
 }
-

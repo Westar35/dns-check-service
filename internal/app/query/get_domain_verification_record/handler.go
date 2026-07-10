@@ -3,10 +3,10 @@ package query
 import (
 	"context"
 
-	domainverification "github.com/Westar35/dns-check-service/internal/app/service/domainverification"
-	accountID "github.com/Westar35/dns-check-service/internal/domain/model/accountid"
-	domainname "github.com/Westar35/dns-check-service/internal/domain/model/domainname"
-	normalizeddomainname "github.com/Westar35/dns-check-service/internal/domain/model/normalizeddomainname"
+	domainverification "github.com/Westar35/dns-check-service/internal/app/service/domain_verification"
+	accountID "github.com/Westar35/dns-check-service/internal/domain/model/account_id"
+	domainname "github.com/Westar35/dns-check-service/internal/domain/model/domain_name"
+	normalizeddomainname "github.com/Westar35/dns-check-service/internal/domain/model/normalized_domain_name"
 )
 
 type Handler struct {

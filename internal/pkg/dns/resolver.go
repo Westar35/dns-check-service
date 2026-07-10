@@ -5,7 +5,7 @@ import (
 	"net"
 	"time"
 
-	recordname "github.com/Westar35/dns-check-service/internal/domain/model/recordname"
+	recordname "github.com/Westar35/dns-check-service/internal/domain/model/record_name"
 )
 
 type Resolver struct {

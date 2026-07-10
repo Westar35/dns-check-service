@@ -5,12 +5,12 @@ import (
 	"time"
 
 	command "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/command"
-	verifieduser "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/model/verifieduser"
-	accountID "github.com/Westar35/dns-check-service/internal/domain/model/accountid"
-	dnsrecord "github.com/Westar35/dns-check-service/internal/domain/model/dnsrecord"
-	domainstatus "github.com/Westar35/dns-check-service/internal/domain/model/domainstatus"
-	domain "github.com/Westar35/dns-check-service/internal/domain/model/normalizeddomainname"
-	hash "github.com/Westar35/dns-check-service/internal/domain/model/verificationhash"
+	verifieduser "github.com/Westar35/dns-check-service/internal/domain/aggregate/domain/model/verified_user"
+	accountID "github.com/Westar35/dns-check-service/internal/domain/model/account_id"
+	dnsrecord "github.com/Westar35/dns-check-service/internal/domain/model/dns_record"
+	domainstatus "github.com/Westar35/dns-check-service/internal/domain/model/domain_status"
+	domain "github.com/Westar35/dns-check-service/internal/domain/model/normalized_domain_name"
+	hash "github.com/Westar35/dns-check-service/internal/domain/model/verification_hash"
 )
 
 type Domain struct {
