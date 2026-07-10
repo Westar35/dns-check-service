@@ -24,15 +24,15 @@ func (h *Handler) Handle(ctx context.Context, command Command) (Result, error) {
 		return Result{}, err
 	}
 	domain, err := normalizeddomainname.Normalize(rawDomain)
+	if err != nil {
+		return Result{}, err
+	}
 	accountID, err := accountID.New(command.AccountID)
 	if err != nil {
 		return Result{}, err
 	}
 
 	existing, err := h.repo.FindByDomain(ctx, domain)
-	if err != nil {
-		return Result{}, err
-	}
 	if errors.Is(err, domainaggregate.ErrNotFound) {
 		return Result{Domain: domain.String(), Status: domainstatus.StatusNotVerified.String()}, nil
 	}
