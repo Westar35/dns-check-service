@@ -34,8 +34,8 @@ func (h *Handler) Handle(ctx context.Context, query Query) (Result, error) {
 			Domain:     agg.DomainName().String(),
 			Status:     agg.StatusFor(accountID).String(),
 			VerifiedAt: user.VerifiedAt(),
-			CreatedAt:  agg.CreatedAt(),
-			UpdatedAt:  agg.UpdatedAt(),
+			CreatedAt:  user.CreatedAt(),
+			UpdatedAt:  user.UpdatedAt(),
 		})
 	}
 	return Result{Items: items}, nil
