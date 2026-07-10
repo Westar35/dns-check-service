@@ -22,7 +22,7 @@ func (h *Handler) Handle(ctx context.Context, query Query) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	domain, err := normalizeddomainname.NewNormalizedDomainName(rawDomain.String())
+	domain, err := normalizeddomainname.Normalize(rawDomain)
 	if err != nil {
 		return Result{}, err
 	}
