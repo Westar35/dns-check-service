@@ -6,7 +6,7 @@
 
 ## Как это работает
 
-1. `GetDomainVerificationRecord` — по домену возвращает TXT-запись (`record_name`/`record_value`), которую нужно добавить в DNS-зону. В базу не пишет.
+1. `GetDomainVerificationRecord` — по домену возвращает TXT-запись (`record_name`/`record_value`), которую нужно добавить в DNS-зону.
 2. Пользователь добавляет TXT-запись в DNS-зону своего домена.
 3. `VerifyDomain` — резолвит DNS, ищет ожидаемую запись. Если нашёл — сохраняет подтверждение за текущим `Account ID`; если нет — возвращает `NOT_VERIFIED`, ничего не меняя в базе.
 4. `GetDomainStatus` / `ListVerifiedDomains` — чтение статуса/списка подтверждённых доменов текущего аккаунта.
