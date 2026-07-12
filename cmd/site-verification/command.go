@@ -1,5 +1,0 @@
-package siteverification
-
-func Run() {
-
-}
